@@ -34,7 +34,7 @@ const Experience: React.FC = () => {
 
   return (
     <motion.section
-      className="p-8 max-w-4xl mx-auto" // Added max-width for better readability on large screens
+      className="p-8 max-w-6xl mx-auto" // Added max-width for better readability on large screens
       variants={containerVariants}
       initial="hidden"
       whileInView="visible" // "whileInView" is often better for timelines than "animate"

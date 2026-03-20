@@ -49,7 +49,7 @@ const Blogs: React.FC = () => {
         {highlightedArticles.length > 0 && (
           <motion.div className="mb-20" variants={containerVariants}>
             <motion.h2
-              className="text-3xl font-bold text-slate-800 mb-8 border-l-4 border-green-500 pl-4"
+              className="text-3xl font-bold text-slate-800 mb-8 border-l-4 border-blue-500 pl-4"
               variants={itemVariants}
             >
               Highlighted Article

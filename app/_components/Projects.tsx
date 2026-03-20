@@ -47,7 +47,7 @@ const Projects: React.FC = () => {
     >
       {/* FLAGSHIP PROJECT */}
       <motion.div className="mb-20 max-w-6xl mx-auto" variants={itemVariants}>
-        <h2 className="mb-6 text-3xl font-bold text-slate-700 pb-2 border-b-2 border-green-500 inline-block">
+        <h2 className="mb-6 text-3xl font-bold text-slate-700 pb-2 border-b-2 border-blue-500 inline-block">
           Flagship Project
         </h2>
 
