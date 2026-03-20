@@ -1,4 +1,6 @@
+import React from 'react';
 import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react'; // For that professional touch
 
 interface BlogCardProps {
   imgSrc: string;
@@ -13,49 +15,34 @@ const BlogCard: React.FC<BlogCardProps> = ({ imgSrc, title, description, link })
       href={link}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block w-full"
+      className="group flex flex-col h-full bg-white border border-gray-100 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/5"
     >
-      <div className="
-        flex flex-col md:flex-row 
-        bg-white rounded-xl shadow-lg 
-        overflow-hidden transition-all duration-300 
-        hover:shadow-2xl hover:-translate-y-1
-      ">
-        
-        {/* IMAGE CONTAINER */}
-        {/* In Next.js, we use a relative wrapper for optimized 'fill' images */}
-        <div className="md:w-1/3 w-full h-56 md:h-auto relative overflow-hidden">
-          <Image
-            src={imgSrc}
-            alt={`Thumbnail for ${title}`}
-            fill
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
-            sizes="(max-width: 768px) 100vw, 33vw"
-          />
-        </div>
+      <div className="relative h-48 w-full overflow-hidden">
+        <Image
+          src={imgSrc}
+          alt={title}
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+      </div>
 
-        {/* TEXT CONTENT */}
-        <div className="md:w-2/3 w-full p-6 flex flex-col">
-          <h3 className="text-2xl font-bold text-slate-800 mb-2">
+      <div className="p-6 flex flex-col flex-1">
+        <div className="flex justify-between items-start mb-3">
+          <h3 className="text-lg font-bold text-gray-800 leading-tight group-hover:text-blue-600 transition-colors">
             {title}
           </h3>
-
-          <p className="text-slate-600 leading-relaxed mb-4">
-            {description}
-          </p>
-
-          <div className="mt-auto">
-            <span className="
-              inline-block rounded-full bg-gray-900 
-              px-5 py-2 text-sm font-semibold text-white 
-              transition-all duration-300 
-              group-hover:bg-sky-600
-            ">
-              Read Article
-            </span>
-          </div>
+          <ArrowUpRight size={18} className="text-gray-300 group-hover:text-blue-500 transition-colors shrink-0 ml-2" />
         </div>
 
+        <p className="text-gray-500 text-sm leading-relaxed mb-6 line-clamp-3">
+          {description}
+        </p>
+
+        <div className="mt-auto pt-4 border-t border-gray-50">
+          <span className="text-xs font-bold uppercase tracking-widest text-blue-500">
+            Read Full Article
+          </span>
+        </div>
       </div>
     </a>
   );

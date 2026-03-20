@@ -16,15 +16,20 @@ interface ExperienceType {
 
 const Experience: React.FC = () => {
   const containerVariants: Variants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.15 }
+      y: 0,
+      transition: { 
+        duration: 0.5,
+        ease: "easeOut",
+        staggerChildren: 0.15 
+      }
     }
   };
 
   const itemVariants: Variants = {
-    hidden: { opacity: 0, x: -50 },
+    hidden: { opacity: 0, x: -20 },
     visible: {
       opacity: 1,
       x: 0,
@@ -34,55 +39,63 @@ const Experience: React.FC = () => {
 
   return (
     <motion.section
-      className="p-8 max-w-6xl mx-auto" // Added max-width for better readability on large screens
+      className="container mx-auto p-8 md:p-16 min-h-screen bg-white"
       variants={containerVariants}
       initial="hidden"
-      whileInView="visible" // "whileInView" is often better for timelines than "animate"
-      viewport={{ once: true, amount: 0.2 }} // Triggers when 20% of the section is visible
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }}
     >
-      <motion.h1
-        className="text-3xl font-bold mb-8 text-center md:text-left text-slate-900"
-        variants={itemVariants}
-      >
-        Experience
-      </motion.h1>
+      {/* Header Section - Consistent with Skills/About */}
+      <header className="mb-16 md:text-left text-center">
+        <motion.h1 
+          className="text-3xl md:text-5xl font-bold text-gray-800 mb-4"
+          variants={itemVariants}
+        >
+          Experience
+        </motion.h1>
+        <motion.div className="h-1 w-20 bg-blue-500 mx-auto md:mx-0" variants={itemVariants} />
+      </header>
 
       {/* WORK EXPERIENCE */}
-      <motion.h2
-        className="text-2xl font-semibold mb-6 mt-4 text-slate-800"
-        variants={itemVariants}
-      >
-        Work Experience
-      </motion.h2>
+      <div className="mb-20">
+        <motion.h2
+          className="text-gray-700 font-bold text-sm md:text-base uppercase tracking-widest mb-10 flex items-center gap-6"
+          variants={itemVariants}
+        >
+          Professional Career <div className="h-[1px] flex-1 bg-gray-100 hidden md:block" />
+        </motion.h2>
 
-      <div className="flex flex-col">
-        {(workExperiences as ExperienceType[]).map((exp, index) => (
-          <motion.div key={exp.id} variants={itemVariants}>
-            <ExperienceCard
-              experience={exp}
-              isLast={index === workExperiences.length - 1}
-            />
-          </motion.div>
-        ))}
+        <div className="flex flex-col">
+          {(workExperiences as ExperienceType[]).map((exp, index) => (
+            <motion.div key={exp.id} variants={itemVariants}>
+              <ExperienceCard
+                experience={exp}
+                isLast={index === workExperiences.length - 1}
+              />
+            </motion.div>
+          ))}
+        </div>
       </div>
 
       {/* PROGRAMS & TRAINING */}
-      <motion.h2
-        className="text-2xl font-semibold mb-6 mt-12 text-slate-800"
-        variants={itemVariants}
-      >
-        Programs & Training
-      </motion.h2>
+      <div className="mt-12">
+        <motion.h2
+          className="text-gray-700 font-bold text-sm md:text-base uppercase tracking-widest mb-10 flex items-center gap-6"
+          variants={itemVariants}
+        >
+          Programs & Training <div className="h-[1px] flex-1 bg-gray-100 hidden md:block" />
+        </motion.h2>
 
-      <div className="flex flex-col">
-        {(programExperiences as ExperienceType[]).map((exp, index) => (
-          <motion.div key={exp.id} variants={itemVariants}>
-            <ExperienceCard
-              experience={exp}
-              isLast={index === programExperiences.length - 1}
-            />
-          </motion.div>
-        ))}
+        <div className="flex flex-col">
+          {(programExperiences as ExperienceType[]).map((exp, index) => (
+            <motion.div key={exp.id} variants={itemVariants}>
+              <ExperienceCard
+                experience={exp}
+                isLast={index === programExperiences.length - 1}
+              />
+            </motion.div>
+          ))}
+        </div>
       </div>
     </motion.section>
   );
