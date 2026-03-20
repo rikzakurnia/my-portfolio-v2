@@ -27,7 +27,7 @@ export default function LayoutClientWrapper({ children }: { children: React.Reac
         isSidebarVisible={isSidebarVisible} 
       />
       
-      <main className="flex-grow overflow-hidden md:ml-80 relative">
+      <main className="flex-grow bg-white overflow-hidden md:ml-80 relative">
         <PageTransition>
           {children}
         </PageTransition>

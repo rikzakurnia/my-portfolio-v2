@@ -41,15 +41,15 @@ const About: React.FC = () => {
       initial="hidden"
       animate="visible"
     >
-      <div className="flex flex-col md:flex-row items-center">
+      <div className="flex flex-col  md:flex-row items-center">
         <motion.div className="md:w-1/2 text-center md:text-left" variants={containerVariants}>
-          <motion.p className="text-green-500 font-bold text-sm md:text-base" variants={itemVariants}>
+          <motion.p className="text-blue-500 font-bold text-sm md:text-base mb-2" variants={itemVariants}>
             Hello Everyone, My name is
           </motion.p>
-          <motion.h1 className="text-3xl md:text-5xl font-bold mb-2" variants={itemVariants}>
+          <motion.h1 className="text-3xl text-gray-800 md:text-5xl font-bold mb-4" variants={itemVariants}>
             Rikza Kurnia Almujtaba Lubis
           </motion.h1>
-          <motion.h2 className="text-lg md:text-xl text-gray-300 mb-4" variants={itemVariants}>
+          <motion.h2 className="text-lg md:text-xl text-gray-400 mb-4" variants={itemVariants}>
             Software Engineer | Computer Science Graduate
           </motion.h2>
         </motion.div>
@@ -75,10 +75,10 @@ const About: React.FC = () => {
 
       <div className="flex flex-col md:flex-row mt-12">
         <motion.div className="md:w-1/2 text-center mr-5 md:text-left" variants={containerVariants}>
-          <motion.h2 className="text-green-500 text-xl font-bold pt-5 md:text-base mb-2" variants={itemVariants}>
+          <motion.h2 className="text-blue-500 text-xl font-bold pt-5 md:text-base mb-2" variants={itemVariants}>
             About Me
           </motion.h2>
-          <motion.p className="text-justify cursor-default text-gray-300 leading-relaxed" variants={itemVariants}>
+          <motion.p className="text-justify cursor-default text-gray-500 leading-relaxed" variants={itemVariants}>
             I am a Software Engineer with experience in building applications end-to-end. 
             My work covers the full development lifecycle, including backend API development, frontend implementation, and managing cloud components such as S3-compatible storage and email services. 
             I also utilize automation tools like n8n to streamline internal workflows and have experience integrating machine learning models, including early-phase fine-tuning for client-specific projects.
@@ -93,7 +93,7 @@ const About: React.FC = () => {
           className="md:w-1/2 text-center flex flex-col justify-start p-10 md:text-left mt-8 md:mt-0"
           variants={containerVariants}
         >
-          <motion.h4 className="text-xl md:text-2xl text-center font-bold mb-4" variants={itemVariants}>
+          <motion.h4 className="text-xl md:text-2xl text-gray-700 text-center font-bold mb-4" variants={itemVariants}>
             Let&apos;s connect!
           </motion.h4>
           <motion.div className="flex flex-row justify-center self-center md:justify-start gap-2">

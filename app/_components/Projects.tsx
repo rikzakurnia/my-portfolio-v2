@@ -47,7 +47,7 @@ const Projects: React.FC = () => {
     >
       {/* FLAGSHIP PROJECT */}
       <motion.div className="mb-20 max-w-6xl mx-auto" variants={itemVariants}>
-        <h2 className="mb-6 text-3xl font-bold text-slate-100 pb-2 border-b-2 border-green-500 inline-block">
+        <h2 className="mb-6 text-3xl font-bold text-slate-700 pb-2 border-b-2 border-green-500 inline-block">
           Flagship Project
         </h2>
 
@@ -68,7 +68,7 @@ const Projects: React.FC = () => {
       {highlightedProjects.length > 0 && (
         <motion.div className="mb-20 max-w-6xl mx-auto" variants={containerVariants}>
           <motion.h2
-            className="mb-8 text-3xl font-bold text-slate-100"
+            className="mb-8 text-3xl font-bold text-slate-700"
             variants={itemVariants}
           >
             Highlighted Projects
@@ -88,7 +88,7 @@ const Projects: React.FC = () => {
       {otherProjects.length > 0 && (
         <motion.div className="max-w-6xl mx-auto" variants={containerVariants}>
           <motion.h2
-            className="mb-8 text-3xl font-bold text-slate-100"
+            className="mb-8 text-3xl font-bold text-slate-700"
             variants={itemVariants}
           >
             Other Projects
